@@ -36,7 +36,7 @@ Revisión asignada a Alan Palacio Serna. Nico confirmó que la app muestra X, Y 
 
 ## Verificación de reportes
 
-Revisión asignada a Sebastian Pelaez Chica. Con conexión, consulta los reportes y envía uno con un título y un detalle ficticios. El envío es simulado por JSONPlaceholder. Tras el éxito, el formulario se limpia y la respuesta aparece en «Último envío de prueba». Como prueba pendiente, desactiva la conexión, vuelve a consultar y verifica que la pantalla muestre un error. Reactiva la conexión y comprueba que la consulta se pueda repetir.
+Revisión asignada a Sebastian Pelaez Chica. Con conexión, consulta los reportes y envía uno con un título y un detalle ficticios. El envío es simulado por JSONPlaceholder. Tras el éxito, el formulario se limpia y el envío se guarda en el historial local, que persiste al cerrar la app. La consulta muestra hasta cinco ejemplos de la API. Como prueba pendiente, desactiva la conexión, vuelve a consultar y verifica que la pantalla muestre un error. Reactiva la conexión y comprueba que la consulta se pueda repetir.
 
 ## Verificación de ingresos
 
