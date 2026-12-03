@@ -16,8 +16,8 @@ Abre la carpeta MotoTaller en Android Studio, selecciona el JDK incluido con And
 
 | Ingresos | Sensores | Reportes |
 | --- | --- | --- |
-| ![Formulario de ingreso y aviso de poca luz](docs/capturas/ingresos.jpg) | ![Acelerómetro y luz ambiental](docs/capturas/sensores-luz-ambiental.jpg) | ![Formulario e historial de reportes](docs/capturas/reportes-historial.jpg) |
-| ![Ingreso guardado con foto](docs/capturas/ingreso-con-foto.jpg) | ![Lectura con poca luz](docs/capturas/sensores-poca-luz.jpg) | ![Ejemplos consultados en la API](docs/capturas/reportes-api.jpg) |
+| ![Formulario de ingreso y aviso de poca luz](docs/capturas/ingresos-original.jpg) | ![Acelerómetro y luz ambiental](docs/capturas/sensores-luz-ambiental.jpg) | ![Formulario e historial de reportes](docs/capturas/reportes-historial.jpg) |
+| ![Ingreso guardado con foto](docs/capturas/ingreso-con-foto-original.jpg) | ![Lectura con poca luz](docs/capturas/sensores-poca-luz.jpg) | ![Ejemplos consultados en la API](docs/capturas/reportes-api.jpg) |
 
 ## Arquitectura
 
