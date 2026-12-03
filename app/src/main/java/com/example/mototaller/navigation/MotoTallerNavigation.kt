@@ -10,6 +10,8 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import com.example.mototaller.R
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
@@ -30,7 +32,7 @@ fun MotoTallerNavigation() {
     val nav = rememberNavController()
     val entrada by nav.currentBackStackEntryAsState()
     Scaffold(
-        topBar = { TopAppBar(title = { Text("MotoTaller") }) },
+        topBar = { TopAppBar(title = { Text(stringResource(R.string.app_name)) }) },
         bottomBar = {
             NavigationBar {
                 Pestana.entries.forEach { pestana ->
