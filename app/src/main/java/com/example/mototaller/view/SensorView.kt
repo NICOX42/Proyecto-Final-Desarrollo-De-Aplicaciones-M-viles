@@ -59,6 +59,7 @@ fun SensorView(model: SensorViewModel = viewModel()) {
 
     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Text("Acelerómetro", style = MaterialTheme.typography.headlineSmall)
+        Text(estadoLuzAmbiente())
         val lectura = model.lectura
         if (lectura == null) {
             Text(model.mensaje ?: "Esperando lecturas…")

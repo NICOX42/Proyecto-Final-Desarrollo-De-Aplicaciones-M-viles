@@ -5,5 +5,6 @@ data class IngresoMotoModel(
     val placa: String,
     val propietario: String,
     val telefono: String,
-    val motivo: String
+    val motivo: String,
+    val fotoNombre: String? = null
 )

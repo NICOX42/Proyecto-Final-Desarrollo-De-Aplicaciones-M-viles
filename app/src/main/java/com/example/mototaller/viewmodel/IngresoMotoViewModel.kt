@@ -8,7 +8,10 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.mototaller.data.local.IngresoMotoEntity
 import com.example.mototaller.data.local.MotoTallerDatabase
+import com.example.mototaller.data.local.archivoFotoIngreso
 import com.example.mototaller.model.IngresoMotoModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import java.util.Locale
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.SharingStarted
@@ -27,7 +30,7 @@ class IngresoMotoViewModel(application: Application) : AndroidViewModel(applicat
     var mensaje by mutableStateOf<String?>(null)
         private set
 
-    fun guardar(placa: String, propietario: String, telefono: String, motivo: String, alGuardar: () -> Unit) {
+    fun guardar(placa: String, propietario: String, telefono: String, motivo: String, fotoNombre: String?, alGuardar: () -> Unit) {
         if (placa.isBlank() || propietario.isBlank() || motivo.isBlank()) {
             mensaje = "Completa la placa, el propietario y el motivo."
             return
@@ -39,7 +42,8 @@ class IngresoMotoViewModel(application: Application) : AndroidViewModel(applicat
                     placa = placa.trim().uppercase(Locale.ROOT),
                     propietario = propietario.trim(),
                     telefono = telefono.trim(),
-                    motivo = motivo.trim()
+                    motivo = motivo.trim(),
+                    fotoNombre = fotoNombre
                 )
             )
             alGuardar()
@@ -48,7 +52,14 @@ class IngresoMotoViewModel(application: Application) : AndroidViewModel(applicat
 
     fun eliminar(ingreso: IngresoMotoModel) {
         ejecutar("No se pudo eliminar el ingreso.") {
-            dao.eliminar(IngresoMotoEntity(ingreso.id, ingreso.placa, ingreso.propietario, ingreso.telefono, ingreso.motivo))
+            dao.eliminar(
+                IngresoMotoEntity(ingreso.id, ingreso.placa, ingreso.propietario, ingreso.telefono, ingreso.motivo)
+            )
+            ingreso.fotoNombre?.let { nombre ->
+                withContext(Dispatchers.IO) {
+                    archivoFotoIngreso(getApplication<Application>(), nombre).delete()
+                }
+            }
         }
     }
 

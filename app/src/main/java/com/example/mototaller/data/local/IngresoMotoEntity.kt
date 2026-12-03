@@ -10,7 +10,8 @@ data class IngresoMotoEntity(
     val placa: String,
     val propietario: String,
     val telefono: String,
-    val motivo: String
+    val motivo: String,
+    val fotoNombre: String? = null
 ) {
-    fun toModel() = IngresoMotoModel(id, placa, propietario, telefono, motivo)
+    fun toModel() = IngresoMotoModel(id, placa, propietario, telefono, motivo, fotoNombre)
 }

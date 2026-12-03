@@ -8,8 +8,8 @@ Abre la carpeta MotoTaller en Android Studio, selecciona el JDK incluido con And
 
 ## Pantallas
 
-- **Ingresos** — registra una moto con placa, propietario, teléfono opcional y motivo. Los ingresos se guardan en Room, se consultan por placa y se pueden eliminar.
-- **Sensores** — muestra X, Y y Z del acelerómetro en m/s². Prueba girando el teléfono y cambiando de pestaña.
+- **Ingresos** — registra una moto con placa, propietario, teléfono opcional y motivo. Los ingresos se guardan en Room, se consultan por placa y se pueden eliminar. Cada ingreso admite una foto opcional tomada con la cámara.
+- **Sensores** — muestra X, Y y Z del acelerómetro en m/s² y la luz ambiental en lux. Prueba girando el teléfono y cambiando de pestaña.
 - **Reportes** — consulta y envía reportes de prueba con Retrofit. JSONPlaceholder simula el envío. Usa datos ficticios al enviar.
 
 ## Arquitectura
@@ -28,7 +28,7 @@ flowchart LR
 - Sebastian Pelaez Chica ([@SebasPelC](https://github.com/SebasPelC))
 - Nicolás Cardona Ramirez ([@NICOX42](https://github.com/NICOX42))
 
-Pendiente incluir los códigos estudiantiles, las capturas del teléfono de las tres pestañas y publicar el repositorio.
+Pendiente incluir los códigos estudiantiles y las capturas de Ingresos, Sensores y Reportes tomadas en el teléfono. El repositorio se encuentra local.
 
 ## Verificación del acelerómetro
 
@@ -41,3 +41,9 @@ Revisión asignada a Sebastian Pelaez Chica. Con conexión, consulta los reporte
 ## Verificación de ingresos
 
 Nico probó en el teléfono el formulario, la búsqueda por placa y la persistencia de los registros después de cerrar la app. Para repetir la prueba, registra un ingreso con una placa ficticia, cierra la aplicación, vuelve a abrirla y busca la misma placa en Ingresos.
+
+## Verificación de foto y luz ambiental
+
+En Ingresos, tapa el sensor de luz del teléfono y observa la lectura en lux. Por debajo de 50 lx aparece «Poca luz». Este valor es un umbral orientativo para la foto. Si el teléfono carece de ese sensor, todavía se puede tomar la foto y registrar el ingreso.
+
+Toma una foto, verifica la vista previa y guarda el ingreso. Cierra y abre la app, busca la placa y comprueba que la foto siga asociada. Prueba también cancelar la cámara y quitar una foto antes de guardar. Los ingresos registrados antes de esta versión admiten una foto vacía.

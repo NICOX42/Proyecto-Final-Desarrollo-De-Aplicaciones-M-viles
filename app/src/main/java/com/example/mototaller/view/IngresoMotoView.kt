@@ -1,5 +1,9 @@
 package com.example.mototaller.view
 
+import android.content.ActivityNotFoundException
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.FileProvider
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -22,6 +26,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import com.example.mototaller.data.local.archivoFotoIngreso
+import java.io.IOException
+import java.util.UUID
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -39,6 +47,27 @@ fun IngresoMotoView(model: IngresoMotoViewModel = viewModel()) {
     var busqueda by rememberSaveable { mutableStateOf("") }
     var porEliminar by remember { mutableStateOf<IngresoMotoModel?>(null) }
 
+    val context = LocalContext.current
+    val estadoLuz = estadoLuzAmbiente()
+    var fotoNombre by rememberSaveable { mutableStateOf<String?>(null) }
+    var capturaPendiente by rememberSaveable { mutableStateOf<String?>(null) }
+    var mensajeFoto by rememberSaveable { mutableStateOf<String?>(null) }
+
+    val camara = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { aceptada ->
+        capturaPendiente?.let { nombre ->
+            val archivo = archivoFotoIngreso(context, nombre)
+            if (aceptada && archivo.length() > 0) {
+                fotoNombre?.let { archivoFotoIngreso(context, it).delete() }
+                fotoNombre = nombre
+                mensajeFoto = null
+            } else {
+                archivo.delete()
+                mensajeFoto = if (aceptada) "La cámara no guardó la foto." else null
+            }
+        }
+        capturaPendiente = null
+    }
+
     val resultados = ingresos.filter { it.placa.contains(busqueda.trim(), ignoreCase = true) }
     LazyColumn(contentPadding = PaddingValues(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         item {
@@ -53,9 +82,46 @@ fun IngresoMotoView(model: IngresoMotoViewModel = viewModel()) {
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone), singleLine = true, enabled = !model.ocupado
                 )
                 OutlinedTextField(motivo, { motivo = it }, Modifier.fillMaxWidth(), label = { Text("Motivo del servicio") }, enabled = !model.ocupado)
+                Text(estadoLuz)
+                fotoNombre?.let {
+                    FotoIngreso(it, "Foto del ingreso por registrar")
+                    TextButton(
+                        onClick = {
+                            archivoFotoIngreso(context, it).delete()
+                            fotoNombre = null
+                        },
+                        enabled = !model.ocupado && capturaPendiente == null
+                    ) { Text("Quitar foto") }
+                }
+                TextButton(
+                    onClick = {
+                        val nombre = UUID.randomUUID().toString() + ".jpg"
+                        val archivo = archivoFotoIngreso(context, nombre)
+                        mensajeFoto = null
+                        try {
+                            archivo.parentFile?.mkdirs()
+                            if (!archivo.createNewFile()) throw IOException("No se creó el archivo.")
+                            val uri = FileProvider.getUriForFile(context, context.packageName + ".fotos", archivo)
+                            capturaPendiente = nombre
+                            camara.launch(uri)
+                        } catch (_: ActivityNotFoundException) {
+                            archivo.delete()
+                            capturaPendiente = null
+                            mensajeFoto = "No hay una aplicación de cámara disponible."
+                        } catch (_: IOException) {
+                            archivo.delete()
+                            capturaPendiente = null
+                            mensajeFoto = "No se pudo preparar el archivo de la foto."
+                        }
+                    },
+                    enabled = !model.ocupado && capturaPendiente == null
+                ) { Text(if (fotoNombre == null) "Tomar foto (opcional)" else "Cambiar foto") }
+                mensajeFoto?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 Button(
                     onClick = {
-                        model.guardar(placa, propietario, telefono, motivo) {
+                        model.guardar(placa, propietario, telefono, motivo, fotoNombre) {
+                            fotoNombre = null
+                            mensajeFoto = null
                             placa = ""
                             propietario = ""
                             telefono = ""
@@ -80,6 +146,7 @@ fun IngresoMotoView(model: IngresoMotoViewModel = viewModel()) {
                     Text(ingreso.propietario)
                     if (ingreso.telefono.isNotBlank()) Text(ingreso.telefono)
                     Text(ingreso.motivo)
+                    ingreso.fotoNombre?.let { FotoIngreso(it, "Foto de la moto " + ingreso.placa) }
                     TextButton(onClick = { porEliminar = ingreso }, enabled = !model.ocupado) { Text("Eliminar") }
                 }
             }
