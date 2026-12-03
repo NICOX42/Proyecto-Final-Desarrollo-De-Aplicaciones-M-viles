@@ -25,7 +25,7 @@ flowchart LR
 ## Entrega del equipo
 
 - Alan Palacio Serna
-- Sebastian Pelaez Chica
+- Sebastian Pelaez Chica ([@SebasPelC](https://github.com/SebasPelC))
 - Nicolás Cardona Ramirez
 
 Pendiente incluir los códigos estudiantiles, las capturas del teléfono de las tres pestañas y publicar el repositorio.
