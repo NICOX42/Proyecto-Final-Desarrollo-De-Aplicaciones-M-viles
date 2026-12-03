@@ -24,7 +24,11 @@ flowchart LR
 
 ## Entrega del equipo
 
-Completar los nombres y códigos de los integrantes, añadir capturas de las tres pestañas y publicar el proyecto en el repositorio público con el historial de commits solicitado.
+- Alan Palacio Serna
+- Sebastian Pelaez Chica
+- Nicolás Cardona Ramirez
+
+Pendiente incluir los códigos estudiantiles, las capturas del teléfono de las tres pestañas y publicar el repositorio.
 
 ## Verificación del acelerómetro
 
@@ -33,3 +37,7 @@ Revisión asignada a Alan Palacio Serna. Nico confirmó que la app muestra X, Y 
 ## Verificación de reportes
 
 Revisión asignada a Sebastian Pelaez Chica. Con conexión, consulta los reportes y envía uno con un título y un detalle ficticios. El envío es simulado por JSONPlaceholder. Como prueba pendiente, desactiva la conexión, vuelve a consultar y verifica que la pantalla muestre un error. Reactiva la conexión y comprueba que la consulta se pueda repetir.
+
+## Verificación de ingresos
+
+Nico probó en el teléfono el formulario, la búsqueda por placa y la persistencia de los registros después de cerrar la app. Para repetir la prueba, registra un ingreso con una placa ficticia, cierra la aplicación, vuelve a abrirla y busca la misma placa en Ingresos.
