@@ -12,6 +12,13 @@ Abre la carpeta MotoTaller en Android Studio, selecciona el JDK incluido con And
 - **Sensores** — muestra X, Y y Z del acelerómetro en m/s² y la luz ambiental en lux. Prueba girando el teléfono y cambiando de pestaña.
 - **Reportes** — consulta y envía reportes de prueba con Retrofit. JSONPlaceholder simula el envío. Usa datos ficticios al enviar.
 
+## Capturas de la app
+
+| Ingresos | Sensores | Reportes |
+| --- | --- | --- |
+| ![Formulario de ingreso y aviso de poca luz](docs/capturas/ingresos.jpg) | ![Acelerómetro y luz ambiental](docs/capturas/sensores-luz-ambiental.jpg) | ![Formulario e historial de reportes](docs/capturas/reportes-historial.jpg) |
+| ![Ingreso guardado con foto](docs/capturas/ingreso-con-foto.jpg) | ![Lectura con poca luz](docs/capturas/sensores-poca-luz.jpg) | ![Ejemplos consultados en la API](docs/capturas/reportes-api.jpg) |
+
 ## Arquitectura
 
 ```mermaid
@@ -28,7 +35,7 @@ flowchart LR
 - Sebastian Pelaez Chica ([@SebasPelC](https://github.com/SebasPelC))
 - Nicolás Cardona Ramirez ([@NICOX42](https://github.com/NICOX42))
 
-Pendiente incluir los códigos estudiantiles y las capturas de Ingresos, Sensores y Reportes tomadas en el teléfono. El repositorio se encuentra local.
+Pendiente incluir los códigos estudiantiles.
 
 ## Verificación del acelerómetro
 
