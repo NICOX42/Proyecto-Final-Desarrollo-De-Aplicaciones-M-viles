@@ -35,15 +35,35 @@ fun ReporteView(model: ReporteViewModel = viewModel()) {
                 Text("Reportes", style = MaterialTheme.typography.headlineSmall)
                 Text("Servicio de prueba. Usa datos ficticios. Los envíos se simulan.")
                 Button(onClick = model::consultar, enabled = !cargando) { Text("Consultar reportes") }
-                OutlinedTextField(titulo, { titulo = it }, Modifier.fillMaxWidth(), label = { Text("Título") }, singleLine = true)
-                OutlinedTextField(descripcion, { descripcion = it }, Modifier.fillMaxWidth(), label = { Text("Descripción") })
-                Button(onClick = { model.enviar(titulo, descripcion) }, enabled = !cargando) { Text("Enviar reporte") }
+                OutlinedTextField(titulo, { titulo = it }, Modifier.fillMaxWidth(), label = { Text("Título") }, singleLine = true, enabled = !cargando)
+                OutlinedTextField(descripcion, { descripcion = it }, Modifier.fillMaxWidth(), label = { Text("Descripción") }, enabled = !cargando)
+                Button(
+                    onClick = {
+                        model.enviar(titulo, descripcion) {
+                            titulo = ""
+                            descripcion = ""
+                        }
+                    },
+                    enabled = !cargando
+                ) { Text("Enviar reporte") }
 
                 when (val estado = model.estado) {
                     ReporteEstado.Inicial -> Unit
                     ReporteEstado.Cargando -> Text("Cargando…")
                     is ReporteEstado.Exito -> Text(estado.mensaje)
                     is ReporteEstado.Error -> Text(estado.mensaje, color = MaterialTheme.colorScheme.error)
+                }
+            }
+        }
+
+        model.ultimoEnvio?.let { reporte ->
+            item {
+                Card(Modifier.fillMaxWidth()) {
+                    Column(Modifier.padding(16.dp)) {
+                        Text("Último envío de prueba", style = MaterialTheme.typography.labelLarge)
+                        Text(reporte.title, style = MaterialTheme.typography.titleMedium)
+                        Text(reporte.body)
+                    }
                 }
             }
         }

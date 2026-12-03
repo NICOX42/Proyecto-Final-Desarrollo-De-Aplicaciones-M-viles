@@ -23,12 +23,15 @@ class ReporteViewModel : ViewModel() {
     var reportes by mutableStateOf<List<ReporteModel>>(emptyList())
         private set
 
+    var ultimoEnvio by mutableStateOf<ReporteModel?>(null)
+        private set
+
     fun consultar() = solicitar {
         reportes = ReporteApi.instancia.consultar()
         "Consulta completada."
     }
 
-    fun enviar(titulo: String, descripcion: String) {
+    fun enviar(titulo: String, descripcion: String, alEnviar: () -> Unit) {
         if (estado == ReporteEstado.Cargando) return
         if (titulo.isBlank() || descripcion.isBlank()) {
             estado = ReporteEstado.Error("Completa el título y la descripción.")
@@ -38,6 +41,8 @@ class ReporteViewModel : ViewModel() {
             val respuesta = ReporteApi.instancia.enviar(
                 ReporteModel(title = titulo.trim(), body = descripcion.trim())
             )
+            ultimoEnvio = respuesta
+            alEnviar()
             "Envío de prueba aceptado. ID ${respuesta.id ?: "sin asignar"}."
         }
     }

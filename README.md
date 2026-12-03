@@ -24,9 +24,9 @@ flowchart LR
 
 ## Entrega del equipo
 
-- Alan Palacio Serna
+- Alan Palacio Serna ([@alanpalacio0512](https://github.com/alanpalacio0512))
 - Sebastian Pelaez Chica ([@SebasPelC](https://github.com/SebasPelC))
-- Nicolás Cardona Ramirez
+- Nicolás Cardona Ramirez ([@NICOX42](https://github.com/NICOX42))
 
 Pendiente incluir los códigos estudiantiles, las capturas del teléfono de las tres pestañas y publicar el repositorio.
 
@@ -36,7 +36,7 @@ Revisión asignada a Alan Palacio Serna. Nico confirmó que la app muestra X, Y 
 
 ## Verificación de reportes
 
-Revisión asignada a Sebastian Pelaez Chica. Con conexión, consulta los reportes y envía uno con un título y un detalle ficticios. El envío es simulado por JSONPlaceholder. Como prueba pendiente, desactiva la conexión, vuelve a consultar y verifica que la pantalla muestre un error. Reactiva la conexión y comprueba que la consulta se pueda repetir.
+Revisión asignada a Sebastian Pelaez Chica. Con conexión, consulta los reportes y envía uno con un título y un detalle ficticios. El envío es simulado por JSONPlaceholder. Tras el éxito, el formulario se limpia y la respuesta aparece en «Último envío de prueba». Como prueba pendiente, desactiva la conexión, vuelve a consultar y verifica que la pantalla muestre un error. Reactiva la conexión y comprueba que la consulta se pueda repetir.
 
 ## Verificación de ingresos
 
