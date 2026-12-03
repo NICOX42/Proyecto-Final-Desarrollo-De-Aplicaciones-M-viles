@@ -25,3 +25,7 @@ flowchart LR
 ## Entrega del equipo
 
 Completar los nombres y códigos de los integrantes, añadir capturas de las tres pestañas y publicar el proyecto en el repositorio público con el historial de commits solicitado.
+
+## Verificación del acelerómetro
+
+Revisión asignada a Alan Palacio Serna. Nico confirmó que la app muestra X, Y y Z en el teléfono. Para repetir la prueba, abre Sensores, apoya el celular boca arriba y luego inclínalo hacia un costado y hacia delante. Comprueba que las lecturas cambien al moverlo y vuelve a abrir la pestaña para verificar que se reanudan.
