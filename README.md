@@ -29,3 +29,7 @@ Completar los nombres y códigos de los integrantes, añadir capturas de las tre
 ## Verificación del acelerómetro
 
 Revisión asignada a Alan Palacio Serna. Nico confirmó que la app muestra X, Y y Z en el teléfono. Para repetir la prueba, abre Sensores, apoya el celular boca arriba y luego inclínalo hacia un costado y hacia delante. Comprueba que las lecturas cambien al moverlo y vuelve a abrir la pestaña para verificar que se reanudan.
+
+## Verificación de reportes
+
+Revisión asignada a Sebastian Pelaez Chica. Con conexión, consulta los reportes y envía uno con un título y un detalle ficticios. El envío es simulado por JSONPlaceholder. Como prueba pendiente, desactiva la conexión, vuelve a consultar y verifica que la pantalla muestre un error. Reactiva la conexión y comprueba que la consulta se pueda repetir.
